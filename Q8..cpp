@@ -1,0 +1,35 @@
+#include <iostream>
+using namespace std;
+
+int countDistinct(int arr[], int n) {
+    int count = 0;
+
+    for (int i = 0; i < n; i++) {
+        bool isDistinct = true;
+
+        // Check if arr[i] has appeared before
+        for (int j = 0; j < i; j++) {
+            if (arr[i] == arr[j]) {
+                isDistinct = false;
+                break;
+            }
+        }
+
+        if (isDistinct) {
+            count++;
+        }
+    }
+
+    return count;
+}
+
+int main() {
+    int arr[] = {4, 5, 2, 4, 2, 3, 1};
+    int n = sizeof(arr) / sizeof(arr[0]);
+
+    int result = countDistinct(arr, n);
+    cout << "Total number of distinct elements: " << result << endl;
+
+    return 0;
+}
+
